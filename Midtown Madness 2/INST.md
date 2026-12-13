@@ -28,8 +28,8 @@ INSTComponentHeader
 {
     unsigned short room Index;              // Index of the room this 
                                             // package is placed on
-    unsigned short modifiers;               // Modifies the appearance of 
-                                            // the object, see below
+    unsigned char  variant;
+    unsigned char  flags;                   // see InstanceFlags
     unsigned char  type;                    // Highest bit indicates 
                                             // component type, the rest is
                                             // length of "packageName"
@@ -61,16 +61,15 @@ Vector
     float y;
     float z;
 }
+
+enum InstanceFlags
+{
+    Landmark        = 0x01, // Landmark, no backfacing, has bound
+    Banger          = 0x02, // Banger instance
+    SimpleCollision = 0x04, // No wheel collision, requires Landmark
+    Multiroom       = 0x20  // Multiroom, has bound
+};
 ```
-
-The *modifiers* define what *paint job* should be used for the object,
-among other things. The least significant bits of this field, currently
-I use the lowest eight bits, but I have a feeling that 256 paint jobs
-are not possible. Maybe this should be the least four bits instead.
-Other bits are still unknown. It seems as if bit 8, 0x100, is set for
-most monuments that are visible from every direction. Monuments doesn't
-appear to have more than one paint job, but facades generally do.
-
 *INSTCoordinateComponents* define a complete coordinate system used by
 MM2 to convert each vertex in the PKG to city-coordinates. This is done
 by defining the locations for (1, 0, 0), (0, 1, 0), (0, 0, 1) and (0, 0,
